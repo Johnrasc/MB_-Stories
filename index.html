@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Inkwell | Digital Storybook Gallery</title>
+    
+    <!-- Premium Typefaces -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,700;1,900&family=Space+Mono&display=swap">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Animation Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="is-loading">
+
+    <!-- Ambient Layer: Textures & Lighting -->
+    <div class="ambient-overlay">
+        <div class="vignette"></div>
+        <div class="grain"></div>
+        <div class="atmospheric-motes" aria-hidden="true"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="library-header glass-panel">
+        <nav class="nav-container">
+            <div class="brand">
+                <span class="logo-text">MB_ Stories</span>
+                <span class="edition-tag">Archival Ed. 2026</span>
+            </div>
+            
+            <div class="search-wrapper">
+                <input type="search" id="storySearch" placeholder="Search the archives..." aria-label="Search stories">
+                <span class="search-icon"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="gallery-stage">
+        <section class="gallery-grid" aria-label="Storybook Collection">
+            
+            <!-- Story Card 01 -->
+            <article class="story-card" 
+                     data-pdf="Assets/pdf files/TGOS.pdf" 
+                     data-speed="0.05" 
+                     role="button" 
+                     tabindex="0">
+                
+                <div class="card-visuals">
+                    <div class="perspective-container">
+                        <div class="book-bundle">
+                            <div class="book-spine"></div>
+                            <figure class="book-cover">
+                                <img src="Assets/pictures/tala.png" alt="Cover art for The Garden of Stars" loading="lazy">
+                                <div class="glint"></div>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <header class="card-header">
+                        <span class="folio-num">Folio № 01</span>
+                        <span class="reading-time">10 MIN READ</span>
+                    </header>
+                    
+                    <h2 class="story-title">The Garden of <em>Stars</em></h2>
+                    <p class="story-excerpt">In a village where the air is a sickness, one girl must fight the laziness of a town and the cruelty of a bully to bring back the light.</p>
+                    
+                    <footer class="card-footer">
+                        <span class="cta-text">Enter Archive</span>
+                        <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </footer>
+                </div>
+            </article>
+
+            <!-- Story Card 02 -->
+            <article class="story-card" 
+                     data-pdf="Assets/pdf files/GOLDY.pdf" 
+                     data-speed="0.05" 
+                     role="button" 
+                     tabindex="0">
+                
+                <div class="card-visuals">
+                    <div class="perspective-container">
+                        <div class="book-bundle">
+                            <div class="book-spine"></div>
+                            <figure class="book-cover">
+                                <img src="Assets/pictures/goldy.PNG" alt="Cover art for Ang Alaga kong si Goldy" loading="lazy">
+                                <div class="glint"></div>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <header class="card-header">
+                        <span class="folio-num">Folio № 02</span>
+                        <span class="reading-time">10 MIN READ</span>
+                    </header>
+                    
+                    <h2 class="story-title">Ang Alaga kong si <em>Goldy</em></h2>
+                    <p class="story-excerpt">A tale of friendship of a gold fish and a little kid that will face a challenging journey together.</p>
+                    
+                    <footer class="card-footer">
+                        <span class="cta-text">Enter Archive</span>
+                        <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </footer>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <dialog id="pdfModal" class="modal-overlay">
+        <div class="modal-backdrop"></div>
+        
+        <div class="modal-wrapper">
+            <header class="modal-controls">
+                <button class="close-trigger" aria-label="Close reader">
+                    <span class="close-label">Exit Folio</span>
+                    <span class="close-icon">&times;</span>
+                </button>
+            </header>
+            
+            <div class="reader-viewport">
+                <object id="pdfObject" data="" type="application/pdf">
+                    <div class="fallback-message">
+                        <p>Our digital archive requires a PDF-compatible browser.</p>
+                        <a id="downloadFallback" href="#" class="btn-primary">Download Physical Copy</a>
+                    </div>
+                </object>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="library-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <span class="logo-text">MB_ Stories</span>
+            <p class="story-excerpt" style="font-size: 0.9rem;">Preserving the art of digital storytelling through immersive archival experiences.</p>
+        </div>
+        
+        <div class="footer-links">
+            <h4>Collections</h4>
+            <ul>
+                <li><a href="#">The Star Garden</a></li>
+                <li><a href="#">Aquatic Tales</a></li>
+                <li><a href="#">Recent Acquisitions</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h4>Librarian</h4>
+            <p style="font-size: 0.9rem; opacity: 0.7;">For archive inquiries:<br>curator@inkwell.archive</p>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 MB Stories ARCHIVE. ALL RIGHTS RESERVED.
+        </div>
+    </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

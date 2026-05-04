@@ -1,0 +1,411 @@
+/* --- Design Tokens & Variables --- */
+:root {
+    --bg-base: #dcd7cc;
+    --paper: #fdfaf3;
+    --ink: #1a1a1a;
+    --accent-gold: #c5a059;
+    --accent-gold-muted: #a3844a;
+    --glass-white: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    
+    --font-main: 'Crimson Pro', serif;
+    --font-heading: 'Playfair Display', serif;
+    --font-mono: 'Space Mono', monospace;
+    
+    --transition-smooth: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    --transition-fast: all 0.3s ease;
+}
+
+/* --- Global Scrollbar Removal --- */
+html, body {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+/* --- Responsive Footer --- */
+.library-footer {
+    position: relative;
+    padding: 4rem 10% 2rem;
+    background: rgba(0, 0, 0, 0.03);
+    border-top: 1px solid var(--glass-border);
+    margin-top: 10vh;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        text-align: left;
+    }
+}
+
+.footer-brand .logo-text {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.footer-links h4, 
+.footer-contact h4 {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-gold-muted);
+    margin-bottom: 1rem;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--ink);
+    opacity: 0.7;
+    transition: var(--transition-fast);
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    color: var(--accent-gold);
+}
+
+.copyright {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 2rem;
+    margin-top: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    opacity: 0.5;
+    text-align: center;
+}
+
+/* --- Layout Foundation --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--ink);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- Ambient Layer & Textures --- */
+.ambient-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.15) 100%);
+}
+
+.grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("https://www.transparenttextures.com/patterns/p6-dark.png");
+    mix-blend-mode: multiply;
+}
+
+/* --- Header & Navigation --- */
+.library-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    z-index: 100;
+    backdrop-filter: blur(12px) saturate(160%);
+    background: var(--glass-white);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+}
+
+.edition-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    color: var(--accent-gold-muted);
+}
+
+.search-wrapper input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--font-main);
+    padding: 0.5rem 0;
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+/* --- Gallery Grid --- */
+.gallery-stage {
+    padding: 180px 10% 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15vh; /* Large vertical breathing room */
+}
+
+/* --- The 3D Story Card --- */
+.story-card {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    outline: none;
+}
+
+@media (min-width: 992px) {
+    .story-card {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+/* 3D Book Visuals */
+.card-visuals {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.perspective-container {
+    perspective: 2000px;
+}
+
+.book-bundle {
+    position: relative;
+    width: 280px;
+    height: 400px;
+    transform-style: preserve-3d;
+    /* Reduced rotation for better symmetry */
+    transform: rotateY(-12deg) rotateX(2deg); 
+    transition: var(--transition-smooth);
+}
+
+.book-cover {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* Refined border-radius: 4px all around for symmetry, 
+       but 8px on the right for that "page" feel */
+    border-radius: 4px 8px 8px 4px; 
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+    z-index: 2;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-spine {
+    position: absolute;
+    /* Thinner spine (15px instead of 40px) */
+    left: -14px; 
+    top: 0;
+    width: 15px; 
+    height: 100%;
+    background: #111; /* Darker, more "ink" colored */
+    transform: rotateY(-90deg);
+    transform-origin: right;
+    /* Added a highlight to the spine edge for premium texture */
+    border-left: 1px solid rgba(255,255,255,0.1);
+    box-shadow: inset -3px 0 5px rgba(0,0,0,0.8);
+}
+
+.story-card:hover .book-bundle {
+    /* Flattens out almost completely on hover for readability */
+    transform: rotateY(-2deg) rotateX(0deg) scale(1.03);
+}
+
+/* Content & Meta */
+.card-content {
+    flex: 1.2;
+}
+
+.card-header {
+    display: flex;
+    gap: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-gold-muted);
+    margin-bottom: 1rem;
+}
+
+.story-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.story-excerpt {
+    font-size: 1.2rem;
+    max-width: 500px;
+    opacity: 0.8;
+    margin-bottom: 2rem;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent-gold);
+    font-family: var(--font-mono);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.arrow-icon {
+    width: 24px;
+    stroke: currentColor;
+    fill: none;
+    transition: var(--transition-fast);
+}
+
+.story-card:hover .arrow-icon {
+    transform: translateX(10px);
+}
+
+/* --- Reader Modal --- */
+.modal-overlay {
+    border: none;
+    background: transparent;
+    width: 100vw;
+    height: 100vh;
+    padding: 0;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+}
+
+.modal-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 90vw;
+    height: 90vh;
+    margin: 5vh auto;
+    display: flex;
+    flex-direction: column;
+    background: #111;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.modal-controls {
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: flex-end;
+    background: #1a1a1a;
+}
+
+.close-trigger {
+    background: transparent;
+    border: none;
+    color: white;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reader-viewport {
+    flex-grow: 1;
+}
+
+#pdfObject {
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Search Bar Refinement --- */
+.search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-wrapper input {
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    padding: 0.6rem 1.2rem;
+    width: 250px;
+    font-size: 0.9rem;
+    transition: var(--transition-fast);
+}
+
+.search-wrapper input:focus {
+    width: 350px;
+    background: white;
+    border-color: var(--accent-gold);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* Ensure cards handle display transitions smoothly */
+.story-card {
+    transition: transform 0.4s ease;
+}
